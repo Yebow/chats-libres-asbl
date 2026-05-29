@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chats Libres asbl — Depuis 1989, Bruxelles</title>
+  <meta name="description" content="Chats Libres asbl protège et stérilise les chats errants de Bruxelles depuis plus de 35 ans. Adoption, parrainage digital, dons fiscalement déductibles.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-deep:    oklch(0.30 0.11 264);
+      --blue-navy:    oklch(0.22 0.09 264);
+      --blue-mid:     oklch(0.50 0.18 264);
+      --blue-bright:  oklch(0.62 0.20 264);
+      --blue-light:   oklch(0.94 0.04 264);
+      --blue-faint:   oklch(0.97 0.015 264);
+      --amber:        oklch(0.76 0.18 65);
+      --amber-light:  oklch(0.94 0.07 65);
+      --off-white:    oklch(0.985 0.004 264);
+      --text-dark:    oklch(0.16 0.03 264);
+      --text-mid:     oklch(0.48 0.05 264);
+      --text-faint:   oklch(0.72 0.03 264);
+      --border:       oklch(0.88 0.025 264);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Figtree', sans-serif;
+      color: var(--text-dark);
+      background: var(--off-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    /* ── SCROLLBAR ─────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--off-white); }
+    ::-webkit-scrollbar-thumb { background: var(--blue-light); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--blue-mid); }
+
+    /* ── NAV ───────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    #nav.scrolled {
+      background: oklch(0.985 0.004 264 / 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 58px; width: auto; display: block;
+      filter: brightness(0) invert(1);
+      transition: filter 0.35s;
+    }
+    #nav.scrolled .nav-logo img { filter: none; }
+    .nav-links {
+      display: flex; gap: 0.25rem; align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      color: oklch(0.95 0.01 264);
+      text-decoration: none;
+      transition: color 0.2s, background 0.2s;
+    }
+    #nav.scrolled .nav-links a { color: var(--text-mid); }
+    .nav-links a:hover { background: oklch(1 0 0 / 0.12); color: white; }
+    #nav.scrolled .nav-links a:hover { background: var(--blue-faint); color: var(--blue-deep); }
+    .nav-cta {
+      background: var(--amber) !important;
+      color: var(--text-dark) !important;
+      font-weight: 700 !important;
+      padding: 0.45rem 1.1rem !important;
+    }
+    .nav-cta:hover { background: oklch(0.70 0.20 65) !important; }
+    #nav.scrolled .nav-cta { background: var(--amber) !important; color: var(--text-dark) !important; }
+    #burger { display: none; cursor: pointer; color: white; }
+    #nav.scrolled #burger { color: var(--text-dark); }
+    #mobile-menu {
+      display: none;
+      position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+      background: var(--off-white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem 1.5rem;
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu a {
+      display: block; padding: 0.65rem 0;
+      font-size: 1rem; font-weight: 500;
+      color: var(--text-dark); text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+    #mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── HERO ──────────────────────── */
+    .hero {
+      min-height: 100svh;
+      background: linear-gradient(150deg, var(--blue-navy) 0%, var(--blue-deep) 55%, oklch(0.28 0.13 230) 100%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+      padding: clamp(5rem, 12vw, 9rem) clamp(1.5rem, 6vw, 4rem) 4rem;
+    }
+    .hero-cat-photo {
+      position: absolute; right: -2%; bottom: -4%;
+      width: min(68vw, 760px);
+      height: auto;
+      object-fit: contain; object-position: bottom right;
+      pointer-events: none; user-select: none;
+      mask-image: linear-gradient(to right, transparent 0%, black 20%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: oklch(1 0 0 / 0.1);
+      border: 1px solid oklch(1 0 0 / 0.18);
+      color: oklch(0.88 0.04 264);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: white;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--amber);
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+      color: oklch(0.80 0.04 264);
+      line-height: 1.6;
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--text-dark);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: oklch(0.70 0.20 65); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid oklch(1 0 0 / 0.35);
+      color: white;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: oklch(1 0 0 / 0.08); border-color: oklch(1 0 0 / 0.6); }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: oklch(0.60 0.04 264); font-size: 0.72rem; letter-spacing: 0.08em;
+      text-transform: uppercase; animation: floatDown 2.5s ease-in-out infinite;
+    }
+    @keyframes floatDown {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── STATS BAR ─────────────────── */
+    .stats-bar {
+      background: var(--blue-deep);
+      padding: 1.5rem clamp(1.5rem, 6vw, 4rem);
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      justify-content: center;
+      box-shadow: 0 8px 32px oklch(0.22 0.09 264 / 0.35);
+    }
+    .stat-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.5rem;
+      color: white;
+    }
+    .stat-item + .stat-item {
+      border-left: 1px solid oklch(1 0 0 / 0.15);
+    }
+    .stat-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--amber);
+    }
+    .stat-label { font-size: 0.82rem; color: oklch(0.75 0.04 264); line-height: 1.3; }
+
+    /* ── SECTIONS ──────────────────── */
+    section { padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 6vw, 4rem); }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-kicker {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blue-mid); margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .section-kicker::before {
+      content: ''; display: block;
+      width: 24px; height: 2px; background: var(--amber);
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.02em; color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .section-lead {
+      font-size: 1.05rem; color: var(--text-mid);
+      line-height: 1.65; max-width: 560px;
+    }
+
+    /* ── FADE-IN ANIMATION ─────────── */
+    .fade-up {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+    .fade-up:nth-child(5) { transition-delay: 0.4s; }
+
+    /* ── ACTIONS ───────────────────── */
+    #actions { background: var(--off-white); }
+    .action-card {
+      padding: 2.25rem;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px oklch(0.30 0.11 264 / 0.10);
+    }
+    .action-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--blue-faint);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .action-icon svg { width: 26px; height: 26px; color: var(--blue-mid); }
+    .action-card h3 {
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 0.6rem;
+    }
+    .action-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+    .action-detail {
+      margin-top: 1rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--text-faint);
+    }
+
+    /* ── PARRAINAGE ────────────────── */
+    #parrainage {
+      background: linear-gradient(180deg, var(--blue-navy) 0%, var(--blue-deep) 100%);
+      position: relative; overflow: hidden;
+    }
+    .parrainage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    @media (max-width: 900px) { .parrainage-grid { grid-template-columns: 1fr; } }
+
+    .parrain-intro .section-kicker { color: var(--amber); }
+    .parrain-intro .section-kicker::before { background: var(--amber); }
+    .parrain-intro .section-title { color: white; }
+    .parrain-intro .section-lead { color: oklch(0.78 0.05 264); max-width: 100%; }
+
+    .how-step {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-top: 1.5rem;
+    }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--amber);
+      color: var(--text-dark);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .step-text strong { color: white; display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .step-text span { font-size: 0.82rem; color: oklch(0.65 0.04 264); }
+
+    .parrain-cats-panel {
+      background: white;
+      border-radius: 20px; padding: 1.5rem;
+      box-shadow: 0 8px 32px oklch(0.10 0.05 264 / 0.28);
+    }
+    .parrain-panel-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.78rem; font-weight: 700;
+      color: var(--text-mid); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 1rem;
+    }
+    .parrain-cats-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.45rem;
+    }
+    @media (max-width: 1100px) { .parrain-cats-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 600px) { .parrain-cats-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .pcat-card {
+      cursor: pointer; border-radius: 10px;
+      border: 2px solid var(--border);
+      padding: 0.6rem 0.25rem 0.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+      background: var(--off-white);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative;
+    }
+    .pcat-card:hover {
+      border-color: var(--blue-light); background: var(--blue-faint);
+      transform: translateY(-2px);
+    }
+    .pcat-card.selected {
+      border-color: var(--amber); background: var(--amber-light);
+    }
+    .pcat-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      object-fit: cover; object-position: top; display: block;
+    }
+    .pcat-name {
+      font-size: 0.65rem; font-weight: 600;
+      color: var(--text-dark); text-align: center;
+      white-space: nowrap; overflow: hidden;
+      text-overflow: ellipsis; max-width: 100%;
+      padding: 0 0.2rem;
+    }
+    .pcat-check {
+      display: none; position: absolute; top: 3px; right: 3px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--amber); color: var(--text-dark);
+      font-size: 0.55rem; font-weight: 800;
+      align-items: center; justify-content: center;
+    }
+    .pcat-card.selected .pcat-check { display: flex; }
+
+    /* Parrainage detail panel */
+    .parrain-detail {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-top: 1.5rem;
+      transition: opacity 0.35s;
+    }
+    .detail-header {
+      display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem;
+    }
+    .detail-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; flex-shrink: 0;
+      overflow: hidden;
+    }
+    .detail-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem; font-weight: 800; color: var(--text-dark);
+    }
+    .detail-price {
+      font-size: 0.82rem; color: var(--text-mid);
+      margin-top: 0.2rem;
+    }
+    .detail-price strong { color: var(--blue-mid); font-size: 1rem; }
+
+    .updates-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .update-item {
+      background: var(--blue-faint);
+      border-radius: 12px; padding: 1rem;
+      display: flex; align-items: flex-start; gap: 0.75rem;
+    }
+    .update-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--blue-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .update-item strong { display: block; font-size: 0.8rem; color: var(--text-dark); }
+    .update-item span { font-size: 0.72rem; color: var(--text-mid); }
+
+    .cat-letter {
+      background: var(--amber-light);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .cat-letter .letter-from {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: oklch(0.60 0.14 65);
+      margin-bottom: 0.6rem;
+    }
+    .cat-letter p {
+      font-size: 0.85rem; font-style: italic;
+      color: oklch(0.38 0.06 65); line-height: 1.6;
+    }
+
+    .purr-btn {
+      width: 100%; padding: 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px; background: white;
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 0.5rem;
+      transition: all 0.2s; margin-bottom: 0.75rem;
+    }
+    .purr-btn:hover { background: var(--blue-faint); border-color: var(--blue-bright); color: var(--blue-mid); }
+    @keyframes purrPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+    .purr-btn.purring { animation: purrPulse 0.45s ease-in-out infinite; border-color: var(--blue-bright); color: var(--blue-mid); }
+
+    .parrain-cta {
+      width: 100%; padding: 1rem;
+      background: var(--blue-deep);
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .parrain-cta:hover { background: var(--blue-mid); transform: translateY(-2px); }
+
+
+    /* ── ADOPTION ──────────────────── */
+    #adoption { background: white; }
+    .filter-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+    .filter-btn.active {
+      background: var(--blue-deep);
+      border-color: var(--blue-deep);
+      color: white;
+    }
+
+    .adoption-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .acat-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .acat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px oklch(0.30 0.11 264 / 0.10);
+    }
+    .acat-card.hidden { display: none; }
+    .acat-card.acat-collapsed { display: none; }
+    .acat-avatar-wrap {
+      height: 140px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; position: relative;
+    }
+    .acat-body { padding: 1.1rem 1.1rem 1.3rem; }
+    .acat-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+    .acat-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-dark);
+    }
+    .acat-sex {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 0.2rem 0.55rem; border-radius: 100px;
+    }
+    .sex-f { background: oklch(0.95 0.04 340); color: oklch(0.45 0.14 340); }
+    .sex-m { background: oklch(0.94 0.05 230); color: oklch(0.42 0.16 230); }
+    .acat-year { font-size: 0.75rem; color: var(--text-faint); margin-bottom: 0.5rem; }
+    .acat-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.5; margin-bottom: 0.75rem; }
+    .acat-notes {
+      font-size: 0.75rem; color: var(--text-faint);
+      font-style: italic; margin-bottom: 0.85rem;
+    }
+    .acat-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700;
+      padding: 0.18rem 0.55rem; border-radius: 100px;
+    }
+    .tag-fiv  { background: oklch(0.96 0.04 30); color: oklch(0.42 0.15 30); }
+    .tag-senior { background: oklch(0.95 0.06 65); color: oklch(0.42 0.14 65); }
+    .tag-special { background: oklch(0.94 0.05 280); color: oklch(0.42 0.14 280); }
+    .acat-cta {
+      display: block; width: 100%;
+      padding: 0.6rem;
+      background: var(--blue-faint);
+      border: 1.5px solid var(--blue-light);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--blue-mid); text-decoration: none;
+      transition: all 0.2s;
+    }
+    .acat-cta:hover { background: var(--blue-deep); color: white; border-color: var(--blue-deep); }
+    .all-sterilised {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; color: var(--text-mid);
+      background: var(--blue-faint); border-radius: 10px;
+      padding: 0.75rem 1.25rem; margin-top: 2rem;
+    }
+
+    /* ── DONS ──────────────────────── */
+    #dons { background: var(--blue-faint); }
+    .don-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    @media (max-width: 720px) { .don-grid { grid-template-columns: 1fr; } }
+    .don-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 2rem 1.75rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .don-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px oklch(0.30 0.11 264 / 0.10);
+      border-color: var(--blue-light);
+    }
+    .don-card.featured {
+      background: var(--blue-deep); border-color: var(--blue-deep);
+      color: white;
+    }
+    .don-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+    .don-amount {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 2rem; font-weight: 800; color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+    .don-card.featured .don-amount { color: var(--amber); }
+    .don-label { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1rem; }
+    .don-card.featured .don-label { color: oklch(0.75 0.04 264); }
+    .don-detail { font-size: 0.8rem; color: var(--text-faint); line-height: 1.5; margin-bottom: 1.5rem; }
+    .don-card.featured .don-detail { color: oklch(0.60 0.04 264); }
+    .don-btn {
+      display: block; padding: 0.75rem;
+      border-radius: 10px; text-decoration: none;
+      font-weight: 700; font-size: 0.88rem; font-family: 'Figtree', sans-serif;
+      transition: all 0.2s;
+    }
+    .don-btn-blue {
+      background: var(--blue-deep); color: white;
+    }
+    .don-btn-blue:hover { background: var(--blue-mid); }
+    .don-btn-amber {
+      background: var(--amber); color: var(--text-dark);
+    }
+    .don-btn-amber:hover { background: oklch(0.70 0.20 65); }
+    .don-btn-outline {
+      border: 1.5px solid var(--border); color: var(--text-mid);
+    }
+    .don-btn-outline:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+    .fiscal-note {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: white; border-radius: 12px;
+      padding: 1.1rem 1.5rem; margin-top: 2rem;
+      border: 1px solid var(--border);
+    }
+    .fiscal-note .icon { font-size: 1.4rem; flex-shrink: 0; }
+    .fiscal-note p { font-size: 0.84rem; color: var(--text-mid); line-height: 1.55; }
+    .fiscal-note strong { color: var(--text-dark); }
+    .don-custom {
+      background: white; border-radius: 16px;
+      padding: 2rem; margin-top: 1.25rem;
+      border: 1.5px solid var(--border);
+    }
+    .don-custom h3 {
+      font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark);
+    }
+    .amount-btns {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;
+    }
+    .amount-btn {
+      padding: 0.5rem 1rem; border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: white; font-size: 0.85rem; font-weight: 600;
+      color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+    }
+    .amount-btn:hover, .amount-btn.active {
+      background: var(--blue-deep); border-color: var(--blue-deep); color: white;
+    }
+    .don-iban { font-size: 0.8rem; color: var(--text-mid); margin-top: 0.75rem; }
+    .don-iban .iban-num { font-weight: 700; color: var(--text-dark); font-family: monospace; }
+
+    /* ── SECURITE ──────────────────── */
+    #securite { background: oklch(0.97 0.01 30); }
+    #securite .section-kicker { color: oklch(0.48 0.14 30); }
+    #securite .section-kicker::before { background: oklch(0.48 0.14 30); }
+    .securite-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;
+    }
+    @media (max-width: 640px) { .securite-grid { grid-template-columns: 1fr; } }
+    .sec-card {
+      background: white; border-radius: 14px;
+      padding: 1.75rem; border: 1.5px solid oklch(0.92 0.03 30);
+    }
+    .sec-card .sec-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .sec-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-dark); }
+    .sec-card p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+    .sec-card .danger-tag {
+      display: inline-block; margin-top: 0.75rem;
+      background: oklch(0.95 0.06 30); color: oklch(0.42 0.16 30);
+      font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+
+    /* ── BENEVOLES ─────────────────── */
+    #benevoles {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-navy) 100%);
+      text-align: center; padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 4rem);
+    }
+    #benevoles .section-kicker { color: var(--amber); justify-content: center; }
+    #benevoles .section-kicker::before { background: var(--amber); }
+    #benevoles .section-title { color: white; }
+    #benevoles .section-lead { color: oklch(0.75 0.04 264); margin: 0 auto 2rem; }
+    .benevole-roles {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: center; margin-bottom: 2.5rem;
+    }
+    .role-chip {
+      background: oklch(1 0 0 / 0.1);
+      border: 1px solid oklch(1 0 0 / 0.18);
+      color: oklch(0.88 0.04 264);
+      padding: 0.5rem 1.1rem; border-radius: 100px;
+      font-size: 0.84rem; font-weight: 500;
+    }
+
+    /* ── CONTACT ───────────────────── */
+    #contact { background: white; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--blue-faint);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1.1rem;
+    }
+    .contact-info-item strong { display: block; font-size: 0.85rem; color: var(--text-dark); margin-bottom: 0.25rem; }
+    .contact-info-item span, .contact-info-item a {
+      font-size: 0.84rem; color: var(--text-mid); text-decoration: none; line-height: 1.5;
+    }
+    .contact-info-item a:hover { color: var(--blue-mid); }
+    .map-placeholder {
+      background: var(--blue-faint);
+      border-radius: 16px;
+      height: 280px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s;
+      flex-direction: column; gap: 0.75rem;
+    }
+    .map-placeholder:hover { border-color: var(--blue-mid); }
+    .map-placeholder span { font-size: 2.5rem; }
+    .map-placeholder p { font-size: 0.84rem; color: var(--text-mid); text-align: center; }
+    .social-links { display: flex; gap: 0.75rem; margin-top: 0.75rem; }
+    .social-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1rem; border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--text-mid); text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+
+    /* ── FOOTER ────────────────────── */
+    footer {
+      background: var(--blue-navy);
+      color: oklch(0.65 0.04 264);
+      padding: 2.5rem clamp(1.5rem, 6vw, 4rem);
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: space-between; align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1rem; font-weight: 700; color: white;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .footer-meta { font-size: 0.78rem; line-height: 1.7; }
+    .footer-meta a { color: oklch(0.55 0.05 264); text-decoration: none; }
+    .footer-meta a:hover { color: var(--amber); }
+
+    /* ── RESPONSIVE ────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      #burger { display: block; }
+      .actions-grid { grid-template-columns: 1fr; }
+      .updates-grid { grid-template-columns: 1fr; }
+      .stats-bar { padding: 1rem; }
+      .stat-item + .stat-item { border-left: none; }
+    }
+    @media (max-width: 480px) {
+      .parrain-cats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, .fade-up, .scroll-hint { animation: none !important; transition: none !important; }
+    }
+
+    /* ── PAYMENT MODAL ─────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop {
+      position: absolute; inset: 0;
+      background: oklch(0.10 0.05 264 / 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal-card {
+      position: relative; z-index: 1;
+      background: white; border-radius: 20px;
+      width: 100%; max-width: 480px;
+      max-height: 90vh; overflow-y: auto;
+      padding: 2rem;
+      box-shadow: 0 24px 80px oklch(0.10 0.05 264 / 0.35);
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.25rem;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.5rem; color: var(--text-faint);
+      line-height: 1; padding: 0.25rem; border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .modal-close:hover { color: var(--text-dark); background: var(--blue-faint); }
+
+    .modal-progress {
+      display: flex; align-items: center; margin-bottom: 2rem;
+    }
+    .modal-step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.3rem; flex: 1; text-align: center;
+    }
+    .modal-step span {
+      font-size: 0.6rem; font-weight: 600;
+      color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .mstep-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--border); color: var(--text-faint);
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s, color 0.3s;
+    }
+    .mstep-dot.active { background: var(--blue-deep); color: white; }
+    .mstep-dot.done { background: oklch(0.52 0.18 145); color: white; }
+    .mstep-line {
+      height: 2px; background: var(--border); flex: 0.5;
+      margin-bottom: 1.3rem; transition: background 0.3s;
+    }
+    .mstep-line.done { background: oklch(0.52 0.18 145); }
+
+    .modal-body h2 {
+      font-size: 1.3rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.5rem;
+    }
+    .modal-body > p {
+      font-size: 0.88rem; color: var(--text-mid); margin-bottom: 1.5rem; line-height: 1.5;
+    }
+    .modal-hidden { display: none !important; }
+
+    .modal-amount-options { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .amount-option {
+      display: flex; align-items: center;
+      border: 2px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.25rem; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s; position: relative;
+    }
+    .amount-option:has(input:checked) {
+      border-color: var(--blue-deep); background: var(--blue-faint);
+    }
+    .amount-option input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .amount-option-content { display: flex; flex-direction: column; gap: 0.2rem; }
+    .amount-value { font-size: 1.2rem; font-weight: 800; color: var(--text-dark); }
+    .amount-option:has(input:checked) .amount-value { color: var(--blue-deep); }
+    .amount-label { font-size: 0.8rem; color: var(--text-mid); }
+    .amount-badge {
+      display: inline-block; background: var(--amber); color: var(--text-dark);
+      font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem;
+      border-radius: 100px; margin-top: 0.25rem; width: fit-content;
+    }
+
+    .modal-fields { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem; }
+    .modal-field label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 0.35rem;
+    }
+    .modal-input {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: 'Figtree', sans-serif; font-size: 0.9rem;
+      color: var(--text-dark); background: white;
+      transition: border-color 0.2s; outline: none;
+    }
+    .modal-input:focus { border-color: var(--blue-bright); }
+
+    .modal-iban-block {
+      background: var(--blue-faint); border: 1.5px solid var(--blue-light);
+      border-radius: 12px; padding: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .iban-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.45rem 0; }
+    .iban-row + .iban-row { border-top: 1px solid var(--border); }
+    .iban-key {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-faint); min-width: 90px;
+    }
+    .iban-val { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); flex: 1; }
+    .modal-copy-btn {
+      background: var(--blue-deep); color: white; border: none; border-radius: 6px;
+      padding: 0.25rem 0.7rem; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s; white-space: nowrap;
+    }
+    .modal-copy-btn:hover { background: var(--blue-mid); }
+
+    .modal-certificate {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      border-radius: 16px; padding: 2rem; text-align: center;
+      margin: 1.5rem 0; color: white;
+    }
+    .cert-badge { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .cert-title {
+      font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.72rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      opacity: 0.7; margin-bottom: 0.25rem;
+    }
+    .cert-cat { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .cert-sub { font-size: 0.72rem; opacity: 0.65; }
+
+    .modal-success-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: oklch(0.52 0.18 145); color: white;
+      font-size: 1.8rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+    .modal-actions {
+      display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;
+    }
+    .modal-btn-primary {
+      padding: 0.8rem 1.5rem; border-radius: 10px;
+      background: var(--blue-deep); color: white; border: none; cursor: pointer;
+      font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.9rem; font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .modal-btn-primary:hover { background: var(--blue-mid); transform: translateY(-1px); }
+    .modal-btn-secondary {
+      padding: 0.8rem 1.25rem; border-radius: 10px;
+      background: none; color: var(--text-mid); border: 1.5px solid var(--border);
+      cursor: pointer; font-family: 'Figtree', sans-serif;
+      font-size: 0.88rem; font-weight: 600; transition: all 0.2s;
+    }
+    .modal-btn-secondary:hover { border-color: var(--text-mid); color: var(--text-dark); }
+
+    /* Payment tabs */
+    .pay-tabs { display: flex; gap: 0; margin-bottom: 1.25rem; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .pay-tab {
+      flex: 1; padding: 0.7rem; border: none; background: white;
+      font-family: 'Figtree', sans-serif; font-size: 0.85rem; font-weight: 600;
+      color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+    }
+    .pay-tab.active { background: var(--blue-deep); color: white; }
+    .pay-tab-content { display: none; }
+    .pay-tab-content.active { display: block; }
+    .card-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .card-number-wrap {
+      display: flex; align-items: center; gap: 0.5rem;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 0 1rem; background: white; margin-bottom: 0.75rem;
+    }
+    .card-number-wrap:focus-within { border-color: var(--blue-bright); }
+    .card-number-wrap input {
+      flex: 1; border: none; outline: none; padding: 0.75rem 0;
+      font-family: 'Figtree', sans-serif; font-size: 0.9rem; color: var(--text-dark);
+      letter-spacing: 0.1em; background: transparent;
+    }
+    .card-icons { display: flex; gap: 0.3rem; }
+    .card-icon {
+      height: 22px; width: 34px; border-radius: 4px;
+      background: var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 0.5rem; font-weight: 800; color: var(--text-faint);
+    }
+    .card-icon.visa { background: oklch(0.28 0.18 264); color: white; }
+    .card-icon.mc { background: oklch(0.52 0.22 30); color: white; }
+
+    /* Newsletter step */
+    .nl-option {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 1.25rem; border: 2px solid var(--border);
+      border-radius: 12px; cursor: pointer; margin-bottom: 0.6rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .nl-option:has(input:checked) { border-color: var(--blue-deep); background: var(--blue-faint); }
+    .nl-option input[type="checkbox"] { margin-top: 3px; accent-color: var(--blue-deep); flex-shrink: 0; width: 18px; height: 18px; }
+    .nl-option-text strong { display: block; font-size: 0.88rem; color: var(--text-dark); margin-bottom: 0.2rem; }
+    .nl-option-text span { font-size: 0.78rem; color: var(--text-mid); line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Navigation principale">
+  <a class="nav-logo" href="#top">
+    <img src="./images/logo.svg" alt="Chats Libres asbl">
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#actions">Nos actions</a></li>
+    <li><a href="#parrainage">Parrainage</a></li>
+    <li><a href="#adoption">Adoption</a></li>
+    <li><a href="#dons">Dons</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#parrainage" class="nav-cta">Parrainer un chat</a></li>
+  </ul>
+
+  <button id="burger" aria-label="Menu" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menu mobile">
+  <a href="#actions" onclick="document.getElementById('mobile-menu').classList.remove('open')">Nos actions</a>
+  <a href="#parrainage" onclick="document.getElementById('mobile-menu').classList.remove('open')">Parrainage digital</a>
+  <a href="#adoption" onclick="document.getElementById('mobile-menu').classList.remove('open')">Adoption</a>
+  <a href="#dons" onclick="document.getElementById('mobile-menu').classList.remove('open')">Dons</a>
+  <a href="#securite" onclick="document.getElementById('mobile-menu').classList.remove('open')">Sécurité</a>
+  <a href="#contact" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contact</a>
+</div>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <img class="hero-cat-photo" src="./images/heros chat.png" alt="" aria-hidden="true">
+
+  <div class="section-inner" style="position:relative;z-index:2;">
+    <div class="hero-tag">Bruxelles &mdash; Depuis 1989</div>
+    <h1 class="hero-title" id="hero-title">
+      Chaque chat<br>
+      mérite <em>un avenir.</em>
+    </h1>
+    <p class="hero-sub">
+      Depuis plus de 35 ans, Chats Libres asbl protège et stérilise les chats errants de Bruxelles. Adoption, parrainage digital, sauvetage.
+    </p>
+    <div class="hero-actions">
+      <a href="#adoption" class="btn-primary">Adopter un chat</a>
+      <a href="#parrainage" class="btn-outline">Parrainer à distance</a>
+      <a href="#dons" class="btn-outline">Faire un don</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M2 5 L7 10 L12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span>Défiler</span>
+  </div>
+</section>
+
+<!-- ══════════════════════ STATS ══════════════════════ -->
+<div class="stats-bar" role="region" aria-label="Chiffres clés">
+  <div class="stat-item">
+    <div>
+      <div class="stat-num">35+</div>
+      <div class="stat-label">années d'engagement</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div>
+      <div class="stat-num">1989</div>
+      <div class="stat-label">fondée à Etterbeek</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div>
+      <div class="stat-num">20</div>
+      <div class="stat-label">chats à parrainer</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div>
+      <div class="stat-num">60€</div>
+      <div class="stat-label">parrainage / an</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div>
+      <div class="stat-num">Dès 40€</div>
+      <div class="stat-label">déduction fiscale</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ NOS ACTIONS ══════════════════════ -->
+<section id="actions" aria-labelledby="actions-title">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-kicker">Ce que nous faisons</div>
+      <h2 class="section-title" id="actions-title">Protéger, stériliser, trouver un foyer.</h2>
+      <p class="section-lead">Trois piliers d'action pour chaque chat qui croise notre route.</p>
+    </div>
+
+    <div class="actions-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2.5rem;">
+      <div class="action-card fade-up">
+        <div class="action-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <h3>Stérilisation des chats errants</h3>
+        <p>Capture humaine, stérilisation par nos vétérinaires partenaires à tarif convenu, traitement médical si nécessaire, déparasitage, et retour sur le territoire d'origine.</p>
+        <div class="action-detail">
+          Prêt de cages-pièges sur RDV &mdash; dépôt 50&euro; &mdash; samedis 11h&ndash;14h
+        </div>
+      </div>
+
+      <div class="action-card fade-up">
+        <div class="action-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+        </div>
+        <h3>Sauvetage et placement</h3>
+        <p>Les chats abandonnés et les errants inadaptés à la vie en colonie sont recueillis, évalués (puce, stérilisation, vaccins), puis placés en famille d'accueil en attendant l'adoption.</p>
+        <div class="action-detail">
+          Visites &amp; adoptions sur RDV &mdash; samedis dès 13h
+        </div>
+      </div>
+
+      <div class="action-card fade-up">
+        <div class="action-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+        </div>
+        <h3>Aide aux chats errants</h3>
+        <p>Nous accompagnons les particuliers qui souhaitent aider une colonie de chats errants : conseils, prêt de matériel, mise en relation avec des vétérinaires. Ensemble, on gère.</p>
+        <div class="action-detail">
+          Permanence téléphonique : mar., jeu., sam. &mdash; 12h&ndash;14h &mdash; 02/736 80 58
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PARRAINAGE DIGITAL ══════════════════════ -->
+<section id="parrainage" aria-labelledby="parrainage-title">
+  <div class="section-inner">
+    <div class="parrainage-grid">
+
+      <!-- LEFT: intro + how it works -->
+      <div class="parrain-intro fade-up">
+        <div class="section-kicker">Nouveau</div>
+        <h2 class="section-title" id="parrainage-title">
+          Devenez le parrain<br>d'un chat &mdash; à distance.
+        </h2>
+        <p class="section-lead">
+          Pas de place pour un chat chez vous ? Parrainer un résident de l'asbl, c'est 60&euro;/an. Et en retour, votre chat vous envoie de ses nouvelles chaque mois.
+        </p>
+
+        <div style="margin-top:2rem;">
+          <div class="how-step fade-up">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Choisissez votre chat</strong>
+              <span>Parcourez les 20 résidents disponibles et trouvez celui qui vous parle.</span>
+            </div>
+          </div>
+          <div class="how-step fade-up">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Versez 60&euro; par an</strong>
+              <span>Virement sur BE65 2100 2862 9196 avec le nom du chat en communication. Déductible fiscalement dès 40&euro;.</span>
+            </div>
+          </div>
+          <div class="how-step fade-up">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Recevez ses nouvelles chaque mois</strong>
+              <span>Photos, vidéos, son de ronron, lettre de votre chat. Un lien réel avec un vrai animal.</span>
+            </div>
+          </div>
+          <div class="how-step fade-up">
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <strong>Venez le voir si vous voulez</strong>
+              <span>Samedis dès 13h, sur rendez-vous. Le parrainage peut devenir adoption.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;padding:1.5rem;background:oklch(1 0 0 / 0.07);border-radius:14px;border:1px solid oklch(1 0 0 / 0.12);">
+          <p style="font-size:0.82rem;color:oklch(0.70 0.04 264);line-height:1.6;">
+            <strong style="color:var(--amber);display:block;margin-bottom:0.4rem;">Ce que vous recevez chaque mois</strong>
+            📸 Une photo de votre chat &mdash; 🎥 30 secondes de vie quotidienne &mdash; 🔊 Son ronron enregistré &mdash; 📝 Sa lettre mensuelle &mdash; 🏅 Votre badge de parrain à partager
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: cat selector + detail -->
+      <div class="fade-up">
+        <div class="parrain-cats-panel">
+          <div class="parrain-panel-title">Choisir un chat à parrainer</div>
+          <div class="parrain-cats-grid" id="parrain-cats-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <div class="parrain-detail" id="parrain-detail" style="display:none;">
+          <div class="detail-header">
+            <div class="detail-avatar" id="detail-avatar"></div>
+            <div>
+              <div class="detail-name" id="detail-name"></div>
+              <div class="detail-price" style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <span style="background:var(--blue-deep);color:white;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:0.95rem;padding:0.25rem 0.75rem;border-radius:6px;">60&euro;&nbsp;/ an</span>
+                <span style="color:var(--text-faint);font-size:0.78rem;">·</span>
+                <span style="background:var(--amber-light);color:oklch(0.42 0.14 65);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:0.95rem;padding:0.25rem 0.75rem;border-radius:6px;">5&euro;&nbsp;/ mois</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cat-letter">
+            <div class="letter-from">Lettre de votre chat</div>
+            <p id="detail-letter"></p>
+          </div>
+
+          <div class="updates-grid">
+            <div class="update-item">
+              <div class="update-icon">📸</div>
+              <div><strong>Photo du mois</strong><span>Nouveau portrait chaque mois</span></div>
+            </div>
+            <div class="update-item">
+              <div class="update-icon">🎥</div>
+              <div><strong>Vidéo courte</strong><span>30 sec de vie quotidienne</span></div>
+            </div>
+            <div class="update-item">
+              <div class="update-icon">📝</div>
+              <div><strong>Nouvelles fraîches</strong><span>Santé, humeur, aventures</span></div>
+            </div>
+            <div class="update-item">
+              <div class="update-icon">🏅</div>
+              <div><strong>Badge parrain</strong><span>À partager sur les réseaux</span></div>
+            </div>
+          </div>
+
+          <button class="purr-btn" id="purr-btn" onclick="playPurr()" aria-label="Écouter le ronron">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Écouter ronronner
+          </button>
+
+          <button class="parrain-cta" id="parrain-cta-btn"
+            onclick="openPaymentModal(document.getElementById('detail-name').textContent)">
+            Devenir parrain &mdash; 60&euro; / an
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ ADOPTION ══════════════════════ -->
+<section id="adoption" aria-labelledby="adoption-title">
+  <div class="section-inner">
+    <div class="fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-kicker">Trouver un foyer</div>
+      <h2 class="section-title" id="adoption-title">Ces chats cherchent une famille.</h2>
+      <p class="section-lead">
+        Tous nos chats sont stérilisés, vaccinés, micropucés et déparasités. Les visites se font sur rendez-vous les samedis dès 13h.
+      </p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filtrer les chats">
+      <button class="filter-btn active" onclick="filterAdoption('tous')" data-filter="tous">Tous</button>
+      <button class="filter-btn" onclick="filterAdoption('femelle')" data-filter="femelle">Femelles</button>
+      <button class="filter-btn" onclick="filterAdoption('male')" data-filter="male">Mâles</button>
+      <button class="filter-btn" onclick="filterAdoption('senior')" data-filter="senior">Seniors</button>
+      <button class="filter-btn" onclick="filterAdoption('fiv')" data-filter="fiv">FIV+</button>
+      <button class="filter-btn" onclick="filterAdoption('special')" data-filter="special">Besoins spéciaux</button>
+    </div>
+
+    <div class="adoption-grid" id="adoption-grid">
+      <!-- Injected by JS -->
+    </div>
+
+    <div id="show-more-wrap" style="text-align:center;margin:1.75rem 0 0.5rem;display:none;">
+      <button id="show-more-btn" onclick="showAllCats()" style="
+        padding:0.85rem 2.25rem; border-radius:10px;
+        background:white; border:1.5px solid var(--border);
+        font-family:'Bricolage Grotesque',sans-serif; font-size:0.95rem; font-weight:700;
+        color:var(--blue-mid); cursor:pointer;
+        transition:all 0.2s;
+      " onmouseover="this.style.borderColor='var(--blue-mid)';this.style.background='var(--blue-faint)'"
+         onmouseout="this.style.borderColor='var(--border)';this.style.background='white'">
+        Voir tous les chats &darr;
+      </button>
+    </div>
+
+    <div class="all-sterilised" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--blue-mid)"><path stroke-linecap="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      Tous nos chats sont <strong style="margin:0 0.3rem;">stérilisés, vaccinés, micropucés et déparasités</strong> avant l'adoption.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DONS ══════════════════════ -->
+<section id="dons" aria-labelledby="dons-title">
+  <div class="section-inner">
+    <div class="fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-kicker">Soutenir l'asbl</div>
+      <h2 class="section-title" id="dons-title">Un don qui change des vies.</h2>
+      <p class="section-lead">Chaque euro va directement aux soins des chats. Aucune bureaucratie, aucun intermédiaire.</p>
+    </div>
+
+    <div class="don-grid">
+      <div class="don-card fade-up">
+        <div class="don-emoji">💊</div>
+        <div class="don-amount">10&euro;</div>
+        <div class="don-label">Un geste concret</div>
+        <div class="don-detail">Couvre le déparasitage complet d'un chat errant avant son retour sur son territoire.</div>
+        <a href="mailto:chatslibres34@gmail.com?subject=Don%2010%E2%82%AC" class="don-btn don-btn-outline">Faire un don</a>
+      </div>
+
+      <div class="don-card featured fade-up">
+        <div class="don-emoji">✂️</div>
+        <div class="don-amount">60&euro;</div>
+        <div class="don-label">Le plus impactant</div>
+        <div class="don-detail">Contribue à la stérilisation complète d'un chat errant, l'intervention la plus efficace pour limiter la souffrance animale.</div>
+        <a href="mailto:chatslibres34@gmail.com?subject=Don%2060%E2%82%AC" class="don-btn don-btn-amber">Je contribue</a>
+      </div>
+
+      <div class="don-card fade-up">
+        <div class="don-emoji">🏥</div>
+        <div class="don-amount">30&euro;</div>
+        <div class="don-label">Soins vétérinaires</div>
+        <div class="don-detail">Aide à couvrir les frais médicaux d'un chat blessé ou malade recueilli en urgence par l'association.</div>
+        <a href="mailto:chatslibres34@gmail.com?subject=Don%2030%E2%82%AC" class="don-btn don-btn-blue">Faire un don</a>
+      </div>
+    </div>
+
+    <div class="don-custom fade-up">
+      <h3>Montant libre</h3>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+        <div class="amount-btns" role="group" aria-label="Choisir un montant" style="margin-bottom:0;">
+          <button class="amount-btn" onclick="setDonAmount(this,15)">15&euro;</button>
+          <button class="amount-btn" onclick="setDonAmount(this,25)">25&euro;</button>
+          <button class="amount-btn" onclick="setDonAmount(this,50)">50&euro;</button>
+          <button class="amount-btn" onclick="setDonAmount(this,100)">100&euro;</button>
+          <button class="amount-btn" onclick="setDonAmount(this,200)">200&euro;</button>
+        </div>
+        <span style="font-size:0.8rem;color:var(--text-faint);">ou</span>
+        <div style="display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;background:white;overflow:hidden;flex:1;min-width:120px;">
+          <span style="padding:0 0.75rem;color:var(--text-faint);font-weight:700;">€</span>
+          <input type="number" id="don-free-amount" min="1" placeholder="Autre montant"
+            style="border:none;outline:none;padding:0.6rem 0.5rem 0.6rem 0;font-family:'Figtree',sans-serif;font-size:0.9rem;color:var(--text-dark);width:100%;background:transparent;"
+            oninput="syncDonAmount(this.value)">
+        </div>
+      </div>
+      <button onclick="openDonModal()" style="
+        width:100%;padding:0.9rem;border-radius:10px;border:none;
+        background:var(--blue-deep);color:white;cursor:pointer;
+        font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;font-weight:700;
+        transition:background 0.2s,transform 0.15s;
+      " onmouseover="this.style.background='var(--blue-mid)';this.style.transform='translateY(-1px)'"
+         onmouseout="this.style.background='var(--blue-deep)';this.style.transform='none'"
+         id="don-cta-btn">
+        Faire un don de <span id="don-amount-preview">25&euro;</span>
+      </button>
+    </div>
+
+    <div class="fiscal-note fade-up">
+      <span class="icon">🏛️</span>
+      <p><strong>Déduction fiscale automatique dès 40&euro;.</strong> Chats Libres asbl (n&deg; entreprise : 0442.242.301, agréé HK30231876) transmet automatiquement vos dons aux autorités fiscales. Votre attestation arrive directement dans votre Tax-on-web.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SECURITE ══════════════════════ -->
+<section id="securite" aria-labelledby="securite-title">
+  <div class="section-inner">
+    <div class="fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-kicker">Prévenir les accidents</div>
+      <h2 class="section-title" id="securite-title">La maison peut être un piège.</h2>
+      <p class="section-lead">Les accidents domestiques sont la première cause de blessures graves chez les chats d'intérieur. Quelques réflexes simples les évitent.</p>
+    </div>
+
+    <div class="securite-grid">
+      <div class="sec-card fade-up">
+        <div class="sec-icon">🪟</div>
+        <h3>Fenêtres oscillantes</h3>
+        <p>Les fenêtres basculantes à l'italienne sont mortelles pour les chats. Un chat coincé dans l'ouverture peut subir des lésions irréversibles en quelques minutes. Bloquez les en position fermée ou remplacez-les par des modèles sécurisés.</p>
+        <span class="danger-tag">Danger mortel</span>
+      </div>
+
+      <div class="sec-card fade-up">
+        <div class="sec-icon">🏗️</div>
+        <h3>Balcons et hauteurs</h3>
+        <p>Contrairement à la croyance populaire, les chats peuvent tomber et se blesser grièvement depuis un balcon. Un filet de protection solide fixé au garde-corps est la seule protection fiable. Ne vous fiez pas à "il fait attention".</p>
+        <span class="danger-tag">Chute fréquente</span>
+      </div>
+
+      <div class="sec-card fade-up">
+        <div class="sec-icon">🌿</div>
+        <h3>Plantes toxiques</h3>
+        <p>Lys, muguet, poinsettia, ficus, pothos, aloe vera : de nombreuses plantes d'intérieur courantes sont toxiques, voire mortelles pour les chats. Vérifiez chaque plante avant de l'introduire chez vous.</p>
+        <span class="danger-tag">Ingestion dangereuse</span>
+      </div>
+
+      <div class="sec-card fade-up">
+        <div class="sec-icon">🔒</div>
+        <h3>Filets de protection</h3>
+        <p>Des filets spéciaux "cat nets" s'installent sur les fenêtres et balcons pour laisser entrer l'air tout en empêchant les fugues et les chutes. Discrets, solides, ils sont le meilleur investissement pour un chat en appartement.</p>
+        <span class="danger-tag">Solution recommandée</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ BENEVOLES ══════════════════════ -->
+<section id="benevoles" aria-labelledby="benevoles-title">
+  <div class="section-inner">
+    <div class="section-kicker" style="justify-content:center;">Rejoindre l'équipe</div>
+    <h2 class="section-title" id="benevoles-title">On a besoin de vous.</h2>
+    <p class="section-lead">
+      Chats Libres asbl fonctionne entièrement grâce au bénévolat. Quelle que soit votre disponibilité, il y a un rôle pour vous.
+    </p>
+
+    <div class="benevole-roles fade-up">
+      <span class="role-chip">🐾 Famille d'accueil</span>
+      <span class="role-chip">🚗 Transport</span>
+      <span class="role-chip">📱 Communication</span>
+      <span class="role-chip">🩺 Aide aux soins</span>
+      <span class="role-chip">📦 Collecte de matériel</span>
+      <span class="role-chip">🤝 Accueil le samedi</span>
+    </div>
+
+    <div class="hero-actions fade-up" style="justify-content:center;">
+      <a href="mailto:chatslibres34@gmail.com?subject=Je%20souhaite%20devenir%20b%C3%A9n%C3%A9vole" class="btn-primary">Devenir bénévole</a>
+      <a href="tel:0273680058" class="btn-outline">Appeler le 02/736 80 58</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CONTACT ══════════════════════ -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="section-inner">
+    <div class="fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-kicker">Nous trouver</div>
+      <h2 class="section-title" id="contact-title">Venez nous voir.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Adresse</strong>
+            <span>Rue des Bollandistes 34<br>1040 Etterbeek, Belgique</span>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Téléphone</strong>
+            <a href="tel:0273680058">02/736 80 58</a>
+            <span style="display:block;margin-top:0.25rem;">Mardis, jeudis et samedis, 12h&ndash;14h</span>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">🗓️</div>
+          <div>
+            <strong>Visites et adoptions</strong>
+            <span>Sur rendez-vous uniquement &mdash; samedis dès 13h</span>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">🏛️</div>
+          <div>
+            <strong>Informations légales</strong>
+            <span>Agréé HK30231876<br>N&deg; entreprise : 0442.242.301</span>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">📲</div>
+          <div>
+            <strong>Réseaux sociaux</strong>
+            <div class="social-links">
+              <a href="https://instagram.com/chatslibres_be" class="social-link" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                @chatslibres_be
+              </a>
+              <a href="https://facebook.com/asblchatslibres" class="social-link" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                asblchatslibres
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <a href="https://maps.google.com/?q=Rue+des+Bollandistes+34+Etterbeek+Bruxelles" class="map-placeholder" target="_blank" rel="noopener" aria-label="Ouvrir la carte Google Maps">
+          <span>🗺️</span>
+          <p><strong>Rue des Bollandistes 34</strong><br>1040 Etterbeek, Bruxelles<br><span style="color:var(--blue-mid);font-size:0.78rem;margin-top:0.25rem;display:block;">Ouvrir dans Google Maps</span></p>
+        </a>
+
+        <div style="margin-top:1.25rem;padding:1.5rem;background:var(--blue-faint);border-radius:14px;border:1.5px solid var(--border);">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:0.75rem;color:var(--text-dark);">Formulaire de pré-adoption</h3>
+          <p style="font-size:0.84rem;color:var(--text-mid);margin-bottom:1rem;line-height:1.55;">
+            Avant de venir, complétez notre formulaire de pré-adoption pour mieux cerner le profil du chat qui vous correspond.
+          </p>
+          <a href="mailto:chatslibres34@gmail.com?subject=Demande%20de%20formulaire%20pr%C3%A9-adoption" class="acat-cta" style="display:inline-block;padding:0.65rem 1.5rem;border-radius:8px;font-size:0.85rem;">
+            Demander le formulaire
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">
+        <img src="./images/logo.svg" alt="Chats Libres asbl" style="height:34px;width:auto;display:block;filter:brightness(0) invert(1);opacity:0.85;">
+      </div>
+      <div class="footer-meta" style="margin-top:0.5rem;">
+        Rue des Bollandistes 34 &mdash; 1040 Etterbeek &mdash; Belgique<br>
+        Agréé HK30231876 &mdash; N&deg; entreprise 0442.242.301
+      </div>
+    </div>
+    <div class="footer-meta" style="text-align:right;">
+      <div>Depuis 1989, Bruxelles.</div>
+      <div style="margin-top:0.25rem;">
+        <a href="#actions">Actions</a> &middot;
+        <a href="#adoption">Adoption</a> &middot;
+        <a href="#parrainage">Parrainage</a> &middot;
+        <a href="#dons">Dons</a>
+      </div>
+      <div style="margin-top:0.5rem;font-size:0.72rem;opacity:0.6;">&copy; 2025 Chats Libres asbl. Tous droits réservés.</div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════ PAYMENT MODAL ══════════════════════ -->
+<div id="payment-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-h2" style="display:none;">
+  <div class="modal-backdrop" onclick="closePaymentModal()"></div>
+  <div class="modal-card">
+    <button class="modal-close" onclick="closePaymentModal()" aria-label="Fermer">&times;</button>
+
+    <!-- Progress bar (5 steps) -->
+    <div class="modal-progress">
+      <div class="modal-step"><div class="mstep-dot active" id="msdot-1">1</div><span>Montant</span></div>
+      <div class="mstep-line" id="msline-1"></div>
+      <div class="modal-step"><div class="mstep-dot" id="msdot-2">2</div><span>Infos</span></div>
+      <div class="mstep-line" id="msline-2"></div>
+      <div class="modal-step"><div class="mstep-dot" id="msdot-3">3</div><span>Paiement</span></div>
+      <div class="mstep-line" id="msline-3"></div>
+      <div class="modal-step"><div class="mstep-dot" id="msdot-4">4</div><span>Newsletter</span></div>
+      <div class="mstep-line" id="msline-4"></div>
+      <div class="modal-step"><div class="mstep-dot" id="msdot-5">5</div><span>Confirmation</span></div>
+    </div>
+
+    <!-- Step 1: Amount -->
+    <div class="modal-body" id="modal-step-1">
+      <h2 id="modal-h2">Soutenir <span id="modal-cat-name">l'association</span></h2>
+      <p>Chaque euro va directement aux soins des chats.</p>
+      <div class="modal-amount-options">
+        <label class="amount-option">
+          <input type="radio" name="modal-amount" value="60" checked>
+          <div class="amount-option-content">
+            <span class="amount-value">60&euro;</span>
+            <span class="amount-label">Parrainage annuel &mdash; 5&euro;/mois &mdash; photos, vidéos, lettre mensuelle</span>
+            <span class="amount-badge">Recommandé</span>
+          </div>
+        </label>
+        <label class="amount-option">
+          <input type="radio" name="modal-amount" value="30">
+          <div class="amount-option-content">
+            <span class="amount-value">30&euro;</span>
+            <span class="amount-label">Don de soutien &mdash; stérilisation partielle</span>
+          </div>
+        </label>
+        <label class="amount-option">
+          <input type="radio" name="modal-amount" value="10">
+          <div class="amount-option-content">
+            <span class="amount-value">10&euro;</span>
+            <span class="amount-label">Petit geste &mdash; déparasitage d'un chat</span>
+          </div>
+        </label>
+        <label class="amount-option">
+          <input type="radio" name="modal-amount" value="custom">
+          <div class="amount-option-content">
+            <span class="amount-value">Autre montant</span>
+            <span class="amount-label">Saisissez librement</span>
+          </div>
+        </label>
+      </div>
+      <div id="custom-amount-wrap" style="display:none;margin-top:0.5rem;">
+        <input type="number" id="custom-amount-input" class="modal-input" placeholder="Montant en €" min="1">
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" onclick="closePaymentModal()">Annuler</button>
+        <button class="modal-btn-primary" onclick="modalGo(2)">Continuer &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Contact -->
+    <div class="modal-body modal-hidden" id="modal-step-2">
+      <h2>Vos coordonnées</h2>
+      <p>Pour votre reçu fiscal et les nouvelles mensuelles de votre chat.</p>
+      <div class="modal-fields">
+        <div class="modal-field">
+          <label for="donor-name">Prénom et nom</label>
+          <input type="text" id="donor-name" class="modal-input" placeholder="Marie Dupont" autocomplete="name">
+        </div>
+        <div class="modal-field">
+          <label for="donor-email">Adresse email</label>
+          <input type="email" id="donor-email" class="modal-input" placeholder="marie@example.com" autocomplete="email">
+        </div>
+        <div class="modal-field">
+          <label for="donor-national">Numéro national <span style="font-weight:400;color:var(--text-faint)">(optionnel &mdash; attestation fiscale automatique dès 40&euro;)</span></label>
+          <input type="text" id="donor-national" class="modal-input" placeholder="XX.XX.XX-XXX.XX">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" onclick="modalGo(1)">&larr; Retour</button>
+        <button class="modal-btn-primary" onclick="modalGo(3)">Continuer &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div class="modal-body modal-hidden" id="modal-step-3">
+      <h2>Paiement</h2>
+      <p style="margin-bottom:1rem;">Montant : <strong id="modal-amount-display" style="color:var(--blue-deep);font-size:1.05rem;">60&euro;</strong></p>
+      <div class="pay-tabs" role="tablist">
+        <button class="pay-tab active" role="tab" onclick="switchPayTab('card',this)" id="tab-card">💳 Carte bancaire</button>
+        <button class="pay-tab" role="tab" onclick="switchPayTab('virement',this)" id="tab-virement">🏦 Virement</button>
+      </div>
+
+      <!-- Card tab (dummy) -->
+      <div class="pay-tab-content active" id="paytab-card">
+        <div class="modal-field" style="margin-bottom:0.75rem;">
+          <label>Numéro de carte</label>
+          <div class="card-number-wrap">
+            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19"
+              oninput="formatCardNumber(this)" autocomplete="cc-number">
+            <div class="card-icons">
+              <div class="card-icon visa">VISA</div>
+              <div class="card-icon mc">MC</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-field-row">
+          <div class="modal-field">
+            <label>Expiration</label>
+            <input type="text" id="card-expiry" class="modal-input" placeholder="MM / AA" maxlength="7"
+              oninput="formatExpiry(this)" autocomplete="cc-exp">
+          </div>
+          <div class="modal-field">
+            <label>CVC</label>
+            <input type="text" id="card-cvc" class="modal-input" placeholder="123" maxlength="3"
+              oninput="this.value=this.value.replace(/\D/g,'')" autocomplete="cc-csc">
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Nom sur la carte</label>
+          <input type="text" id="card-name" class="modal-input" placeholder="MARIE DUPONT" autocomplete="cc-name"
+            style="text-transform:uppercase;">
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-faint);margin-top:0.5rem;display:flex;align-items:center;gap:0.4rem;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Interface de démonstration &mdash; aucune donnée bancaire transmise
+        </p>
+      </div>
+
+      <!-- Virement tab -->
+      <div class="pay-tab-content" id="paytab-virement">
+        <div class="modal-iban-block">
+          <div class="iban-row">
+            <span class="iban-key">IBAN</span>
+            <span class="iban-val">BE65 2100 2862 9196</span>
+            <button class="modal-copy-btn" onclick="copyModalIban(this)">Copier</button>
+          </div>
+          <div class="iban-row"><span class="iban-key">BIC</span><span class="iban-val">GEBABEBB</span></div>
+          <div class="iban-row"><span class="iban-key">Montant</span><span class="iban-val" id="modal-amount-virement">60&euro;</span></div>
+          <div class="iban-row"><span class="iban-key">Communication</span><span class="iban-val" id="modal-communication">Don Chats Libres asbl</span></div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-faint);margin-top:0.5rem;">Déductible fiscalement dès 40&euro;. Reçu transmis automatiquement à Tax-on-web.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" onclick="modalGo(2)">&larr; Retour</button>
+        <button class="modal-btn-primary" onclick="modalGo(4)" id="pay-confirm-btn">Confirmer le paiement &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Newsletter -->
+    <div class="modal-body modal-hidden" id="modal-step-4">
+      <h2>Rester informé(e)</h2>
+      <p>Choisissez les nouvelles que vous souhaitez recevoir.</p>
+      <label class="nl-option">
+        <input type="checkbox" id="nl-cat" checked>
+        <div class="nl-option-text">
+          <strong>Nouvelles mensuelles de <span id="nl-cat-name">votre chat</span></strong>
+          <span>Photos, vidéos, lettre personnalisée de votre filleul. Une fois par mois, pas plus.</span>
+        </div>
+      </label>
+      <label class="nl-option">
+        <input type="checkbox" id="nl-asbl">
+        <div class="nl-option-text">
+          <strong>Actualités de l'asbl</strong>
+          <span>Nouveaux arrivants, sauvetages, événements. Environ 4 fois par an.</span>
+        </div>
+      </label>
+      <label class="nl-option">
+        <input type="checkbox" id="nl-urgence">
+        <div class="nl-option-text">
+          <strong>Appels urgents</strong>
+          <span>Quand un chat a un besoin médical urgent et que votre aide compte. Rarement.</span>
+        </div>
+      </label>
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" onclick="modalGo(3)">&larr; Retour</button>
+        <button class="modal-btn-primary" onclick="modalGo(5)">Terminer &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Confirmation -->
+    <div class="modal-body modal-hidden" id="modal-step-5">
+      <div style="text-align:center;padding:0.5rem 0 0;">
+        <div class="modal-success-icon">&#10003;</div>
+        <h2 style="text-align:center;">Merci !</h2>
+        <p style="text-align:center;">Votre soutien est enregistré. Vous recevrez une confirmation à <strong id="confirm-email">votre adresse</strong>.<br><span id="confirm-cat-name-wrap" style="display:none;">Les premières nouvelles de <strong id="confirm-cat-name">votre chat</strong> arrivent bientôt.</span></p>
+      </div>
+      <div class="modal-certificate" id="modal-cert">
+        <div class="cert-badge">&#x1F43E;</div>
+        <div class="cert-title" id="cert-type-label">Certificat de parrainage</div>
+        <div class="cert-cat" id="cert-cat-name">votre chat</div>
+        <div class="cert-sub">Chats Libres asbl &mdash; Bruxelles depuis 1989</div>
+      </div>
+      <div class="modal-actions" style="flex-direction:column;gap:0.5rem;">
+        <button class="modal-btn-primary" style="width:100%;" onclick="shareParrainage()">&#x1F517; Partager</button>
+        <button class="modal-btn-secondary" style="width:100%;text-align:center;" onclick="closePaymentModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script>
+'use strict';
+
+/* ── DATA ─────────────────────────────────────────────── */
+const BASE = 'https://primary.jwwb.nl/public/n/q/n/temp-ehixizuodqpapcmnfvku/';
+
+const PARRAIN_CATS = [
+  { name:'Stormy',   img: BASE+'parrainage-stormy-standard.jpg' },
+  { name:'Laska',    img: BASE+'parrainage-laska-standard.webp' },
+  { name:'Olympe',   img: BASE+'parrainage-olympe-standard.webp' },
+  { name:'Suzon',    img: BASE+'parrainage-suzon-standard.jpg' },
+  { name:'Eugenie',  img: BASE+'parrainage-eugenie-standard.webp' },
+  { name:'Esteban',  img: BASE+'parrainage-esteban-standard.webp' },
+  { name:'Chocolat', img: BASE+'parrainage-chocolat-standard.jpg' },
+  { name:'Loulou',   img: BASE+'parrainage-loulou-standard.jpg' },
+  { name:'Simenot',  img: BASE+'parrainage-simenot-standard.jpg' },
+  { name:'Biscotte', img: BASE+'parrainage-biscotte-standard.jpg' },
+  { name:'Sirine',   img: BASE+'parrainage-sirine-standard.jpg' },
+  { name:'Teddy',    img: BASE+'parrainage-teddy-standard.jpg' },
+  { name:'Mica',     img: BASE+'parrainage-mica-standard.jpg' },
+  { name:'Mistral',  img: BASE+'parrainage-mistral-standard.webp' },
+  { name:'Penelope', img: BASE+'parrainage-penelope-standard.jpg' },
+  { name:'Hera',     img: BASE+'parrainage-hera-standard.webp' },
+  { name:'Kim',      img: BASE+'parrainage-kim-standard.jpg' },
+  { name:'Kidi',     img: BASE+'20260314_131553-standard.jpg' },
+  { name:'Sahara',   img: BASE+'img_1079-standard.jpg' },
+  { name:'Babou',    img: BASE+'babou-standard.jpg' },
+];
+
+const ADOPTION_CATS = [
+  { name:'Joline',      sex:'F', birth:2021, desc:"Joyeuse et joueuse, avec de légers troubles de l'équilibre. Adorable en toutes circonstances.", notes:'Sans enfants', tags:['femelle'], img:BASE+'joline-high.jpg' },
+  { name:'Vegas',       sex:'M', birth:2023, desc:"Timide au premier abord, révèle une tendresse infinie une fois en confiance.", notes:'Seul de préférence', tags:['male'], img:BASE+'image-standard-t0d3zs.png' },
+  { name:'Poussy',      sex:'M', birth:2022, desc:"Grand, beau, aux joues prononcées. Calme et profondément affectueux.", notes:'', tags:['male'], img:BASE+'poussy-adoption-1-standard.jpg' },
+  { name:'Armani',      sex:'M', birth:2020, desc:"Bavard et indépendant. Aime son espace et ses habitudes.", notes:'Adultes uniquement, accès jardin', tags:['male'], img:BASE+'image-73.png' },
+  { name:'Lily & Vega', sex:'F', birth:2025, desc:"Deux sœurs inséparables. Sociales, douces, curieuses. À adopter ensemble.", notes:'Adoption duo obligatoire', tags:['femelle'], img:BASE+'vega-lily-1-standard.jpg' },
+  { name:'Koki',        sex:'M', birth:2024, desc:"Rare douceur en longs poils. Aime les brossages et la compagnie.", notes:"Compatible avec d'autres chats", tags:['male'], img:BASE+'koki-standard.jpg' },
+  { name:'Bergamote',   sex:'F', birth:2019, desc:"Bavarde et câline. Diabétique, nécessite 2 injections par jour.", notes:'Environnement calme, adoptant attentif', tags:['femelle','special'], img:BASE+'bergamote-1-standard.jpg' },
+  { name:'Iron',        sex:'M', birth:2016, desc:"Trouvé dans la rue. Personnalité exclusive et attachante.", notes:'Seul, foyer expérimenté', tags:['male','senior'], img:BASE+'iron-standard.jpg' },
+  { name:'Mulan',       sex:'F', birth:2022, desc:"Charme discret. Adore les caresses dans le dos au moment qu'elle choisit.", notes:'Foyer calme', tags:['femelle'], img:BASE+'mulan-1-standard.jpg' },
+  { name:'Choupinet',   sex:'M', birth:2018, desc:"Agile, dynamique, super sociable. Amateur invétéré d'attention.", notes:'', tags:['male','senior'], img:BASE+'choupinet-standard.jpg' },
+  { name:'Méli-Mélo',   sex:'M', birth:2018, desc:"Timide mais extraordinairement câlin dès qu'il est en confiance.", notes:'', tags:['male','senior'], img:BASE+'meli-melo-1-standard.jpg' },
+  { name:'Maya',        sex:'F', birth:2024, desc:"Charmante et câline, avec une personnalité bien à elle.", notes:'Seule de préférence', tags:['femelle'], img:BASE+'maya-1-standard.jpg' },
+  { name:'Cosmo',       sex:'M', birth:2024, desc:"Doux et tranquille. Communique clairement ce dont il a besoin.", notes:'', tags:['male'], img:BASE+'cosmo-adoption-standard.jpg' },
+  { name:'Caesie',      sex:'F', birth:2024, desc:"Prudente, sensible. S'attache profondément quand on lui laisse le temps.", notes:'', tags:['femelle'], img:BASE+'caesie-standard.png' },
+  { name:'Choupy',      sex:'M', birth:2024, desc:"Cœur sensible sous des dehors discrets. A besoin de patience et de douceur.", notes:'Foyer calme', tags:['male'], img:BASE+'choupy-standard.png' },
+  { name:'Romana',      sex:'F', birth:2023, desc:"Chatterbox charmante : indépendante mais elle revient toujours pour un câlin.", notes:'Seule de préférence', tags:['femelle'], img:BASE+'romana-1-standard.jpg' },
+  { name:'Dallas',      sex:'F', birth:2022, desc:"Extrêmement timide au départ, mais incroyablement câline une fois rassurée.", notes:'Foyer très calme, sans enfants', tags:['femelle'], img:BASE+'dallas-standard.jpg' },
+  { name:'Nayan',       sex:'M', birth:2023, desc:"Discret, calme, un peu timide. Aime la compagnie à sa manière.", notes:'Patience nécessaire', tags:['male'], img:BASE+'choupy-1-standard.jpg' },
+  { name:'Candy',       sex:'F', birth:2023, desc:"Douce comme son nom. Avec le temps, elle devient infiniment affectueuse.", notes:'', tags:['femelle'], img:BASE+'whatsapp-image-2024-05-12-at-19-55-20-standard.jpg' },
+  { name:'Artemis',     sex:'F', birth:2024, desc:"Joueuse et douce. Curieuse mais légèrement timide, elle s'ouvre vite.", notes:'', tags:['femelle'], img:BASE+'artemis-adoption-high.jpg' },
+  { name:'Flora',       sex:'F', birth:2014, desc:"12 ans, timide, ronronne discrètement quand elle est bien. La fourrure la plus douce.", notes:'Seule, appartement calme', tags:['femelle','senior'], img:BASE+'flora-1-high.jpg' },
+  { name:'Charly',      sex:'M', birth:2019, desc:"Fracture pelvienne guérie. Doux, affectueux, heureux de vivre.", notes:'Intérieur uniquement', tags:['male','special'], img:BASE+'image-high.png' },
+  { name:'Yana',        sex:'F', birth:2017, desc:"Abandonnée pendant le confinement. Elle attend sa deuxième chance depuis trop longtemps.", notes:'', tags:['femelle','senior'], img:'https://primary.jwwb.nl/public/n/q/n/temp-ehixizuodqpapcmnfvku/nzlqws/image-4.png' },
+  { name:'Dolce',       sex:'F', birth:2019, desc:"Passée de famille en famille. Elle cherche la stabilité et l'acceptation.", notes:'', tags:['femelle'], img:BASE+'dolce1-high.jpg' },
+  { name:'Wallie',      sex:'F', birth:2022, desc:"Édentée mais dotée d'un immense cœur. Lèche affectueusement ses humains.", notes:'', tags:['femelle','special'], img:BASE+'wally-high.jpg' },
+  { name:'Corail',      sex:'F', birth:2020, desc:"Devient une compagne magnifique une fois en confiance.", notes:'', tags:['femelle'], img:'https://primary.jwwb.nl/public/n/q/n/temp-ehixizuodqpapcmnfvku/bru7gb/corail.jpg' },
+  { name:'Nina',        sex:'F', birth:2016, desc:"Sauvetage tout en douceur. Timide mais tendre, elle a tout à donner.", notes:'Seule, appartement calme', tags:['femelle','senior'], img:BASE+'nina10-high.jpg' },
+  { name:'Chopin',      sex:'M', birth:2019, desc:"FIV+, câlin et résilient. La sérologie FIV ne change rien à sa joie de vivre.", notes:'Seul, intérieur uniquement', tags:['male','fiv'], img:BASE+'chopin-1-high.jpg' },
+  { name:'Aristote',    sex:'M', birth:2022, desc:"FIV+, grand nounours adorable. Calme, affectueux, un bonheur quotidien.", notes:'Seul, intérieur uniquement', tags:['male','fiv'], img:BASE+'aristote-1-high.jpg' },
+  { name:'Grizou',      sex:'M', birth:2022, desc:"FIV+, légère boiterie suite à une fracture. Adore les humains sans réserve.", notes:'Intérieur uniquement', tags:['male','fiv','special'], img:BASE+'grizou-1-high.jpg' },
+];
+
+const LETTER_TEMPLATES = [
+  n => `Cher humain,\n\nCe mois-ci, j'ai passé 3h à surveiller un oiseau par la fenêtre. Il n'est pas venu. Je recommencerai demain.\n\nJe mange bien. Je dors beaucoup. Les bénévoles sont corrects — ils savent comment gratter derrière les oreilles.\n\nGrâce à toi, je suis en sécurité ici. Merci.\n\n${n}`,
+  n => `Bonjour toi,\n\nJ'ai officiellement décidé que la caisse de transport est aussi un excellent lit. Personne ne me convainc du contraire.\n\nJ'ai eu mes soins mensuels. Ce n'était pas agréable, mais apparemment c'est pour mon bien. Je leur fais confiance.\n\nTa contribution compte vraiment. On se retrouve le mois prochain.\n\n${n} 🐾`,
+  n => `À mon parrain / ma marraine,\n\nCe mois : j'ai chassé une balle de papier pendant 18 minutes. J'ai ensuite décidé qu'elle ne m'intéressait plus. C'est mon droit.\n\nLe rayon de soleil du matin s'arrête pile devant ma place préférée. Coïncidence? Je ne pense pas.\n\nMerci de penser à moi.\n\n${n}`,
+  n => `Humain,\n\nJe m'appelle ${n}. Ce mois, j'ai dormi 16h par jour. Le reste du temps, j'ai mangé et regardé fixement le mur avec intention.\n\nGrâce à ton soutien, j'attends mon foyer définitif dans les meilleures conditions. C'est tout ce qu'un chat peut demander.\n\nAvec gratitude silencieuse,\n${n}`,
+];
+
+/* ── COLOR SYSTEM ─────────────────────────────────────── */
+const GRADIENTS = [
+  ['#1e3a8a','#3b82f6'], ['#6d28d9','#a78bfa'], ['#065f46','#34d399'],
+  ['#9a3412','#fb923c'], ['#831843','#f472b6'], ['#1e40af','#60a5fa'],
+  ['#713f12','#fbbf24'], ['#134e4a','#2dd4bf'], ['#1e3a8a','#818cf8'],
+  ['#6b21a8','#c084fc'],
+];
+const CAT_EMOJIS = ['🐱','😸','😺','🐈','😻','🐾','😽','🙀','😿','🐈‍⬛'];
+
+function catStyle(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  const g = GRADIENTS[h % GRADIENTS.length];
+  const e = CAT_EMOJIS[h % CAT_EMOJIS.length];
+  return { bg: `linear-gradient(135deg, ${g[0]}, ${g[1]})`, emoji: e };
+}
+
+/* ── RENDER: PARRAINAGE CATS ──────────────────────────── */
+function renderParrainCats() {
+  const grid = document.getElementById('parrain-cats-grid');
+  grid.innerHTML = '';
+  PARRAIN_CATS.forEach((cat, i) => {
+    const { bg } = catStyle(cat.name);
+    const card = document.createElement('div');
+    card.className = 'pcat-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Parrainer ${cat.name}`);
+    card.dataset.name = cat.name;
+    card.innerHTML = `
+      <img class="pcat-avatar" src="${cat.img}" alt="${cat.name}"
+           onerror="this.outerHTML='<div style=\\'background:${bg};display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;font-size:1.5rem;\\'>${CAT_EMOJIS[i%CAT_EMOJIS.length]}</div>'">
+      <div class="pcat-name">${cat.name}</div>
+      <div class="pcat-check">&#10003;</div>`;
+    card.onclick = () => selectParrainCat(cat, i, card);
+    card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') selectParrainCat(cat, i, card); };
+    grid.appendChild(card);
+  });
+  // Auto-select first
+  const first = grid.querySelector('.pcat-card');
+  if (first) first.click();
+}
+
+/* ── SELECT: PARRAINAGE CAT ───────────────────────────── */
+function selectParrainCat(cat, idx, cardEl) {
+  document.querySelectorAll('.pcat-card').forEach(c => c.classList.remove('selected'));
+  if (cardEl) cardEl.classList.add('selected');
+
+  const detail = document.getElementById('parrain-detail');
+  const { bg } = catStyle(cat.name);
+  const letter = LETTER_TEMPLATES[idx % LETTER_TEMPLATES.length](cat.name);
+  const avatarEl = document.getElementById('detail-avatar');
+
+  avatarEl.style.background = bg;
+  avatarEl.innerHTML = `<img src="${cat.img}" alt="${cat.name}"
+    style="width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;"
+    onerror="this.outerHTML='<span style=\\'font-size:1.8rem;\\'>${CAT_EMOJIS[idx%CAT_EMOJIS.length]}</span>'">`;
+
+  document.getElementById('detail-name').textContent = cat.name;
+  document.getElementById('detail-letter').textContent = letter;
+
+  detail.style.display = 'block';
+  detail.style.opacity = '0';
+  requestAnimationFrame(() => { detail.style.transition = 'opacity 0.3s'; detail.style.opacity = '1'; });
+
+}
+
+/* ── PAYMENT MODAL ────────────────────────────────────── */
+let _modalCat = '';
+let _modalStep = 1;
+const MODAL_STEPS = 5;
+
+function openPaymentModal(catName, presetAmount) {
+  _modalCat = catName || null;
+  const label = catName || 'l\'association';
+  document.getElementById('modal-cat-name').textContent = label;
+  document.getElementById('nl-cat-name').textContent = catName || 'votre filleul';
+  document.getElementById('cert-cat-name').textContent = catName || 'Chats Libres asbl';
+  document.getElementById('cert-type-label').textContent = catName ? 'Certificat de parrainage' : 'Certificat de don';
+  document.getElementById('modal-communication').textContent = catName ? `Parrainage ${catName}` : 'Don Chats Libres asbl';
+  const showCat = document.getElementById('confirm-cat-name-wrap');
+  if (showCat) showCat.style.display = catName ? 'inline' : 'none';
+
+  if (presetAmount) {
+    const amtDisplay = document.getElementById('modal-amount-display');
+    const amtVirement = document.getElementById('modal-amount-virement');
+    if (amtDisplay) amtDisplay.textContent = presetAmount + '€';
+    if (amtVirement) amtVirement.textContent = presetAmount + '€';
+    document.querySelectorAll('input[name="modal-amount"]').forEach(r => {
+      r.checked = (r.value === String(presetAmount));
+    });
+    const customWrap = document.getElementById('custom-amount-wrap');
+    const customInput = document.getElementById('custom-amount-input');
+    const hasMatch = document.querySelector('input[name="modal-amount"]:checked');
+    if (!hasMatch) {
+      const customRadio = document.querySelector('input[name="modal-amount"][value="custom"]');
+      if (customRadio) { customRadio.checked = true; if (customWrap) customWrap.style.display = 'block'; if (customInput) customInput.value = presetAmount; }
+    }
+  }
+
+  modalGo(1);
+  document.getElementById('payment-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closePaymentModal() {
+  document.getElementById('payment-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function modalGo(step) {
+  if (step === 2) {
+    const sel = document.querySelector('input[name="modal-amount"]:checked');
+    let amt;
+    if (sel?.value === 'custom') {
+      const v = document.getElementById('custom-amount-input').value;
+      if (!v || Number(v) < 1) { document.getElementById('custom-amount-input').focus(); return; }
+      amt = v + '€';
+    } else {
+      amt = (sel?.value || '60') + '€';
+    }
+    const ad = document.getElementById('modal-amount-display');
+    const av = document.getElementById('modal-amount-virement');
+    if (ad) ad.textContent = amt;
+    if (av) av.textContent = amt;
+  }
+  if (step === 3) {
+    const name = document.getElementById('donor-name').value.trim();
+    const email = document.getElementById('donor-email').value.trim();
+    if (!name) { document.getElementById('donor-name').focus(); return; }
+    if (!email || !email.includes('@')) { document.getElementById('donor-email').focus(); return; }
+    document.getElementById('confirm-email').textContent = email;
+  }
+  if (step === 5) {
+    const email = document.getElementById('donor-email').value.trim();
+    const el = document.getElementById('confirm-email');
+    if (el) el.textContent = email || 'votre adresse';
+  }
+  _modalStep = step;
+  for (let i = 1; i <= MODAL_STEPS; i++) {
+    document.getElementById(`modal-step-${i}`)?.classList.toggle('modal-hidden', i !== step);
+  }
+  for (let i = 1; i <= MODAL_STEPS; i++) {
+    const dot = document.getElementById(`msdot-${i}`);
+    if (!dot) return;
+    dot.classList.remove('active','done');
+    if (i < step) dot.classList.add('done');
+    else if (i === step) dot.classList.add('active');
+  }
+  for (let i = 1; i < MODAL_STEPS; i++) {
+    document.getElementById(`msline-${i}`)?.classList.toggle('done', i < step);
+  }
+}
+
+function switchPayTab(tab, btn) {
+  document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pay-tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('paytab-' + tab)?.classList.add('active');
+  const confirmBtn = document.getElementById('pay-confirm-btn');
+  if (confirmBtn) confirmBtn.textContent = tab === 'virement' ? 'J\'ai effectué le virement ✓' : 'Confirmer le paiement →';
+}
+
+function formatCardNumber(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function formatExpiry(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,4);
+  if (v.length > 2) v = v.substring(0,2) + ' / ' + v.substring(2);
+  input.value = v;
+}
+
+function copyModalIban(btn) {
+  navigator.clipboard?.writeText('BE65210028629196').then(() => {
+    btn.textContent = 'Copié !';
+    setTimeout(() => btn.textContent = 'Copier', 2000);
+  });
+}
+
+function shareParrainage() {
+  const text = _modalCat
+    ? `Je parraine ${_modalCat} chez Chats Libres asbl Bruxelles.`
+    : `Je soutiens Chats Libres asbl Bruxelles — 35 ans de protection des chats errants.`;
+  if (navigator.share) {
+    navigator.share({ title: 'Chats Libres asbl', text, url: window.location.href });
+  } else {
+    navigator.clipboard?.writeText(text + ' ' + window.location.href).then(() => alert('Lien copié !'));
+  }
+}
+
+/* Amount radio: toggle custom field */
+document.addEventListener('change', e => {
+  if (e.target.name === 'modal-amount') {
+    document.getElementById('custom-amount-wrap').style.display =
+      e.target.value === 'custom' ? 'block' : 'none';
+  }
+});
+
+/* ── RENDER: ADOPTION GRID ────────────────────────────── */
+function renderAdoptionCats(filterTag = 'tous') {
+  const grid = document.getElementById('adoption-grid');
+  grid.innerHTML = '';
+
+  ADOPTION_CATS.forEach((cat, idx) => {
+    const { bg } = catStyle(cat.name);
+    const visible = filterTag === 'tous' || cat.tags.includes(filterTag);
+    const age = 2025 - cat.birth;
+
+    let tagHtml = '';
+    if (cat.tags.includes('fiv')) tagHtml += '<span class="tag tag-fiv">FIV+</span>';
+    if (cat.tags.includes('senior')) tagHtml += '<span class="tag tag-senior">Senior</span>';
+    if (cat.tags.includes('special')) tagHtml += '<span class="tag tag-special">Besoins spéciaux</span>';
+
+    const card = document.createElement('div');
+    const collapsed = filterTag === 'tous' && idx >= 10;
+    card.className = 'acat-card fade-up' + (visible ? '' : ' hidden') + (collapsed ? ' acat-collapsed' : '');
+    card.dataset.tags = cat.tags.join(',');
+    card.innerHTML = `
+      <div class="acat-avatar-wrap" style="background:${bg};overflow:hidden;">
+        <img src="${cat.img}" alt="${cat.name}"
+             style="width:100%;height:100%;object-fit:cover;object-position:center;"
+             onerror="this.style.display='none';">
+      </div>
+      <div class="acat-body">
+        <div class="acat-header">
+          <div class="acat-name">${cat.name}</div>
+          <span class="acat-sex ${cat.sex === 'F' ? 'sex-f' : 'sex-m'}">${cat.sex === 'F' ? 'Femelle' : 'Mâle'}</span>
+        </div>
+        <div class="acat-year">Né${cat.sex === 'F' ? 'e' : ''} en ${cat.birth} &mdash; ${age} an${age > 1 ? 's' : ''}</div>
+        <div class="acat-desc">${cat.desc}</div>
+        ${cat.notes ? `<div class="acat-notes">${cat.notes}</div>` : ''}
+        ${tagHtml ? `<div class="acat-tags">${tagHtml}</div>` : ''}
+        <a href="mailto:chatslibres34@gmail.com?subject=Adoption%20de%20${encodeURIComponent(cat.name)}" class="acat-cta">
+          Adopter ${cat.name}
+        </a>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Re-observe for fade animations
+  grid.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+  // Show/hide "Voir plus" button
+  const collapsed = grid.querySelectorAll('.acat-collapsed');
+  const wrap = document.getElementById('show-more-wrap');
+  if (wrap) {
+    wrap.style.display = collapsed.length > 0 ? 'block' : 'none';
+    const btn = document.getElementById('show-more-btn');
+    if (btn) btn.textContent = `Voir les ${collapsed.length} autres chats ↓`;
+  }
+}
+
+/* ── FILTER ADOPTION ──────────────────────────────────── */
+function filterAdoption(tag) {
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === tag);
+  });
+  // When filtering, show all matching cats (remove collapsed)
+  document.querySelectorAll('#adoption-grid .acat-card').forEach(card => {
+    const tags = card.dataset.tags?.split(',') || [];
+    const show = tag === 'tous' || tags.includes(tag);
+    card.classList.toggle('hidden', !show);
+    if (tag !== 'tous') card.classList.remove('acat-collapsed');
+  });
+  // Show "voir plus" only for "tous" filter
+  const wrap = document.getElementById('show-more-wrap');
+  if (wrap) wrap.style.display = tag === 'tous' ? (document.querySelectorAll('.acat-collapsed').length > 0 ? 'block' : 'none') : 'none';
+}
+
+function showAllCats() {
+  document.querySelectorAll('.acat-collapsed').forEach(c => c.classList.remove('acat-collapsed'));
+  const wrap = document.getElementById('show-more-wrap');
+  if (wrap) wrap.style.display = 'none';
+  document.querySelectorAll('#adoption-grid .fade-up').forEach(el => fadeObserver.observe(el));
+}
+
+/* ── DONATION AMOUNTS ─────────────────────────────────── */
+let _donAmount = 25;
+
+function setDonAmount(btn, amount) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  _donAmount = amount;
+  const inp = document.getElementById('don-free-amount');
+  if (inp) inp.value = amount;
+  const prev = document.getElementById('don-amount-preview');
+  if (prev) prev.textContent = amount + '€';
+}
+
+function syncDonAmount(val) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  _donAmount = Number(val) || 0;
+  const prev = document.getElementById('don-amount-preview');
+  if (prev) prev.textContent = (_donAmount > 0 ? _donAmount : '?') + '€';
+}
+
+function openDonModal() {
+  const amt = _donAmount > 0 ? _donAmount : 25;
+  openPaymentModal(null, amt);
+}
+
+/* ── WEB AUDIO: PURR ──────────────────────────────────── */
+let purrCtx = null, purrOsc = null, purrLfo = null;
+let isPurring = false;
+
+function playPurr() {
+  const btn = document.getElementById('purr-btn');
+
+  if (isPurring) {
+    stopPurr();
+    return;
+  }
+
+  try {
+    purrCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    // Main oscillator: sawtooth at ~28Hz for body vibration
+    purrOsc = purrCtx.createOscillator();
+    const gainNode = purrCtx.createGain();
+
+    // Harmonic layer
+    const osc2 = purrCtx.createOscillator();
+    const gain2 = purrCtx.createGain();
+
+    // LFO for the rhythmic purr modulation (~24Hz)
+    purrLfo = purrCtx.createOscillator();
+    const lfoGain = purrCtx.createGain();
+
+    // Bandpass filter to shape the purr timbre
+    const filter = purrCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 120;
+    filter.Q.value = 0.8;
+
+    purrOsc.type = 'sawtooth';
+    purrOsc.frequency.value = 28;
+
+    osc2.type = 'sawtooth';
+    osc2.frequency.value = 56; // First harmonic
+
+    purrLfo.type = 'sine';
+    purrLfo.frequency.value = 24;
+    lfoGain.gain.value = 10;
+
+    gainNode.gain.setValueAtTime(0, purrCtx.currentTime);
+    gainNode.gain.linearRampToValueAtTime(0.18, purrCtx.currentTime + 0.4);
+
+    gain2.gain.value = 0.08;
+
+    purrLfo.connect(lfoGain);
+    lfoGain.connect(purrOsc.frequency);
+    lfoGain.connect(osc2.frequency);
+
+    purrOsc.connect(gainNode);
+    osc2.connect(gain2);
+    gainNode.connect(filter);
+    gain2.connect(filter);
+    filter.connect(purrCtx.destination);
+
+    purrLfo.start();
+    purrOsc.start();
+    osc2.start();
+
+    btn.classList.add('purring');
+    btn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      Arrêter le ronron`;
+    isPurring = true;
+
+    // Auto-stop after 6 seconds
+    setTimeout(stopPurr, 6000);
+
+  } catch (e) {
+    console.warn('Web Audio API unavailable:', e);
+    btn.textContent = 'Son non disponible dans ce navigateur';
+  }
+}
+
+function stopPurr() {
+  if (!isPurring) return;
+  try {
+    purrOsc?.stop();
+    purrLfo?.stop();
+    purrCtx?.close();
+  } catch(e) {}
+  const btn = document.getElementById('purr-btn');
+  if (btn) {
+    btn.classList.remove('purring');
+    btn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      Écouter ronronner`;
+  }
+  isPurring = false;
+}
+
+/* Close modal on Escape */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePaymentModal();
+});
+
+/* ── NAV SCROLL ───────────────────────────────────────── */
+const nav = document.getElementById('nav');
+function handleScroll() {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}
+window.addEventListener('scroll', handleScroll, { passive: true });
+handleScroll();
+
+/* ── FADE-IN OBSERVER ─────────────────────────────────── */
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+/* ── INIT ─────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderParrainCats();
+  renderAdoptionCats();
+
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+});
+</script>
+
+</body>
+</html>
